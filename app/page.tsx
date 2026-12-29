@@ -58,7 +58,7 @@ export default function Portfolio() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0e0e0e] text-white overflow-hidden">
+    <div className="mx-auto max-w-6xl px-5 sm:px-8">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(personSchema) }}
@@ -70,11 +70,10 @@ export default function Portfolio() {
 
       <TopNavigation
         name={profile.name}
-        email={profile.email}
         resume={profile.resume}
       />
 
-      <main className="blueprint-grid min-h-screen">
+      <main>
         <HeroSection profile={profile} />
         <section
           className="sr-only"
@@ -86,8 +85,8 @@ export default function Portfolio() {
           <p>{seo.hiringSummary}</p>
         </section>
         <ExperienceSection experiences={portfolioData.experiences} />
-        <TechStackSection skills={portfolioData.resumes[0].skills} />
         <ProjectsSection projects={portfolioData.personalProjects} />
+        <TechStackSection skills={portfolioData.resumes[0].skills} />
       </main>
 
       <Footer />
