@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { JetBrains_Mono } from 'next/font/google'
+import { Inter } from 'next/font/google'
 import '@/styles/globals.css'
 import { GoogleAnalytics } from '@next/third-parties/google'
 
@@ -59,9 +59,10 @@ export async function generateMetadata(): Promise<Metadata> {
   }
 }
 
-const jbm = JetBrains_Mono({
+const inter = Inter({
   subsets: ['latin'],
   display: 'swap',
+  variable: '--font-inter',
 })
 
 export default function RootLayout({
@@ -72,7 +73,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <GoogleAnalytics gaId="G-LH4QWPQVFL" />
-      <body className={jbm.className}>{children}</body>
+      <body className={`${inter.variable} font-sans`}>{children}</body>
     </html>
   );
 }
